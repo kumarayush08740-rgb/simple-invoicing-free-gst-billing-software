@@ -3544,8 +3544,16 @@ export default function InvoicesPage() {
             </div>
           )}
 
-          <p className="muted-text composer-billing-line" data-testid="composer-billing-line">
-            {company ? billingAsLine(company.name, company.gst) : composerQuery.isError ? billingAsLine(null, null) : 'Loading business details…'}
+          <p
+            className="muted-text composer-billing-line"
+            data-testid="composer-billing-line"
+            aria-hidden={composerQuery.isError ? 'true' : undefined}
+          >
+            {billingAsLine(
+              company?.name ?? composerQuery.data?.company?.name,
+              company?.gst ?? composerQuery.data?.company?.gst,
+              { loading: composerQuery.isLoading, failed: composerQuery.isError },
+            )}
           </p>
 
           {voucherType === 'purchase' && isComposition(company) ? (
